@@ -1038,8 +1038,9 @@ h1,#ltH{font-weight:800;letter-spacing:-1px;color:var(--ink)}
 const FB_CONFIG={apiKey:"AIzaSyCigVsIV75yzGViAsuAqFOlGdrjNKcVtKI",authDomain:"fridge-375b7.firebaseapp.com",projectId:"fridge-375b7",storageBucket:"fridge-375b7.firebasestorage.app",messagingSenderId:"78155701679",appId:"1:78155701679:web:3e16c8e55ab382d199635a"};
 (()=>{
   const q=new URLSearchParams(location.search).get('home');
-  if(q&&/^[A-Z0-9-]{12,40}$/.test(q)){localStorage.setItem('mmn-home',q);history.replaceState(null,'',location.pathname+location.hash)}
-  const code=()=>localStorage.getItem('mmn-home')||'';
+  if(q&&/^[A-Z0-9-]{12,40}$/.test(q)){localStorage.setItem('mmn-hcode',q);history.replaceState(null,'',location.pathname+location.hash)}
+  const DEF='3BT4-MD44-66S2-RCYE',ok=v=>/^[A-Z0-9-]{12,40}$/.test(v||'');
+  const code=()=>{const v=localStorage.getItem('mmn-hcode');if(v==='none')return '';if(ok(v))return v;const o=localStorage.getItem('mmn-home');const c=ok(o)?o:DEF;localStorage.setItem('mmn-hcode',c);return c};
   let ready=null;
   function fbInit(){
     if(ready)return ready;
@@ -1771,11 +1772,11 @@ document.addEventListener('click',e=>{
     case 'stTog':{const n=b.dataset.n;stSel.has(n)?stSel.delete(n):stSel.add(n);render()}break;
     case 'stAdd':{if(!stSel.size)break;const r=parseQuick([...stSel].join(', '));stSel.clear();if(r.length)quickAdd(r)}break;
     case 'gemSetup':gemSetup();break;
-    case 'homeNew':{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(16));const c=[...r].map(x=>a[x%a.length]).join('').match(/.{4}/g).join('-');localStorage.setItem('mmn-home',c);location.reload()}break;
+    case 'homeNew':{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(16));const c=[...r].map(x=>a[x%a.length]).join('').match(/.{4}/g).join('-');localStorage.setItem('mmn-hcode',c);location.reload()}break;
     case 'homeJoin':{openSheet(`<h3>우리집 코드로 들어가기</h3><p class="lead">가족에게 받은 코드나 초대 링크를 붙여넣어 주세요.</p><input id="hjIn" style="width:100%;height:44px;border-radius:12px;border:1px solid var(--sep,rgba(0,0,0,.15));padding:0 12px;font:inherit;background:transparent;color:inherit" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off"><div class="acts" style="margin-top:12px"><button class="btn pri" id="hjGo" style="width:100%">들어가기</button></div>`);
-      $('#hjGo').onclick=()=>{let v=$('#hjIn').value.trim();const m=v.match(/home=([A-Z0-9-]+)/i);if(m)v=m[1];v=v.toUpperCase();if(!/^[A-Z0-9-]{12,40}$/.test(v)){toast('코드를 확인해 주세요');return}localStorage.setItem('mmn-home',v);location.reload()}}break;
+      $('#hjGo').onclick=()=>{let v=$('#hjIn').value.trim();const m=v.match(/home=([A-Z0-9-]+)/i);if(m)v=m[1];v=v.toUpperCase();if(!/^[A-Z0-9-]{12,40}$/.test(v)){toast('코드를 확인해 주세요');return}localStorage.setItem('mmn-hcode',v);location.reload()}}break;
     case 'homeLink':{const u=location.origin+location.pathname+'?home='+encodeURIComponent(homeCode());navigator.clipboard.writeText(u).then(()=>toast('초대 링크를 복사했어요. 가족에게 보내 주세요'),()=>openSheet(`<h3>초대 링크</h3><p class="lead">아래 주소를 길게 눌러 복사해 주세요.</p><p style="word-break:break-all;user-select:all">${esc(u)}</p>`))}break;
-    case 'homeLeave':{if(confirm('이 기기에서 우리집 연결을 끊을까요? 우리집 데이터는 그대로 남고, 초대 링크로 다시 들어올 수 있어요.')){localStorage.removeItem('mmn-home');location.reload()}}break;
+    case 'homeLeave':{if(confirm('이 기기에서 우리집 연결을 끊을까요? 우리집 데이터는 그대로 남고, 초대 링크로 다시 들어올 수 있어요.')){localStorage.setItem('mmn-hcode','none');location.reload()}}break;
     case 'shopAdd':{const sid=addShop(b.dataset.n,b.dataset.from);if(sid){toast(b.dataset.n+' 장바구니에 담음',()=>del('shop',sid));if(b.closest('#panel'))b.disabled=true}if(b.hasAttribute('data-once')){b.disabled=true;b.textContent=sid?'장바구니에 담았어요':'이미 장바구니에 있어요'}}break;
     case 'inviteHide':lsSet('mmn-invite-hide',1);rFridge();break;
     case 'delLog':if(S.logs[id]){const p={...S.logs[id]};del('logs',id);toast('기록을 삭제했어요',()=>put('logs',p))}break;
