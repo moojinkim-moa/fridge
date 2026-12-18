@@ -2158,5 +2158,31 @@ setTimeout(()=>{if(!localStorage.getItem('frg-gkey')&&!localStorage.getItem('frg
 })();
 }
 </script>
+<style>
+#ptr{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;z-index:30;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--cell,#fff);border:1.5px solid var(--line,#ececf1);box-shadow:0 6px 18px rgb(0 0 0/.12);display:grid;place-items:center;color:var(--ink,#111);transform:translateY(-70px);opacity:0;pointer-events:none}
+#ptr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#ptr.go{transition:transform .25s,opacity .25s}
+#ptr.ready{color:var(--tint,#ff5a36)}
+#ptr.load svg{animation:ptrs .8s linear infinite}
+@keyframes ptrs{to{transform:rotate(360deg)}}
+</style>
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
+<script>
+/* 홈 화면 맨 위에서 아래로 당기면 새로고침 */
+(()=>{
+  const ind=document.getElementById('ptr'),svg=ind.querySelector('svg'),TH=72;
+  let y0=null,x0=0,pull=0,lock=false;
+  const onHome=()=>{const v=document.getElementById('v-fridge');const sh=document.getElementById('sheet');return v&&!v.hidden&&(!sh||sh.hidden)};
+  const set=(p,anim)=>{ind.classList.toggle('go',!!anim);ind.style.transform='translateY('+(Math.min(p,TH+24)-70)+'px)';ind.style.opacity=Math.min(1,p/40);svg.style.transform=ind.classList.contains('load')?'':'rotate('+(p*3)+'deg)';ind.classList.toggle('ready',p>=TH)};
+  addEventListener('touchstart',e=>{if(lock||e.touches.length!==1||window.scrollY>2||!onHome()){y0=null;return}const t=e.touches[0];y0=t.clientY;x0=t.clientX;pull=0},{passive:true});
+  addEventListener('touchmove',e=>{if(y0===null||lock)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;
+    if(dy<=0||window.scrollY>2){if(pull){pull=0;set(0,true)}return}
+    if(pull===0&&Math.abs(dx)>dy){y0=null;return}
+    pull=dy*.55;set(pull,false)},{passive:true});
+  addEventListener('touchend',()=>{if(y0===null||lock)return;y0=null;
+    if(pull>=TH){lock=true;ind.classList.add('load');set(TH,true);setTimeout(()=>location.reload(),350)}
+    else{pull=0;set(0,true)}},{passive:true});
+})();
+</script>
 </body>
 </html>
