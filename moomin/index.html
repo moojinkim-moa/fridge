@@ -891,7 +891,7 @@ main,.wrap{padding:0 17px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* Firebase 설정: 콘솔의 firebaseConfig 값을 넣어 주세요 */
-const FB_CONFIG=null;
+const FB_CONFIG={apiKey:"AIzaSyCigVsIV75yzGViAsuAqFOlGdrjNKcVtKI",authDomain:"fridge-375b7.firebaseapp.com",projectId:"fridge-375b7",storageBucket:"fridge-375b7.firebasestorage.app",messagingSenderId:"78155701679",appId:"1:78155701679:web:3e16c8e55ab382d199635a"};
 (()=>{
   const q=new URLSearchParams(location.search).get('home');
   if(q&&/^[A-Z0-9-]{12,40}$/.test(q)){localStorage.setItem('mmn-home',q);history.replaceState(null,'',location.pathname+location.hash)}
@@ -1970,7 +1970,7 @@ setTimeout(()=>{if(!localStorage.getItem('frg-gkey')&&!localStorage.getItem('frg
       const fresh={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.id)fresh[v.id]={...v}});
       if(first[col]&&!(snap.metadata&&snap.metadata.fromCache)){first[col]=false;const up=Object.values(S[col]).filter(v=>!fresh[v.id]);if(!snap.docs.length&&up.length){up.forEach(v=>db.doc(col+'/'+v.id).set(v).catch(()=>{}));if(col==='items')itemsReady();return}}
       S[col]=fresh;cache();if(col==='items')itemsReady();
-      $('#syncNote').textContent='이 기기에 저장 중이에요.';
+      $('#syncNote').textContent='우리집에 실시간으로 저장 중이에요. 함께 쓰는 사람에게 바로 보여요.';
       render();
     },()=>{itemsReady();$('#syncNote').textContent='동기화하지 못했어요. 이 기기 데이터를 보여드려요.'});
   }
