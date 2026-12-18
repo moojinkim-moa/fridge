@@ -1001,8 +1001,12 @@ h1,#ltH{font-weight:800;letter-spacing:-1px;color:var(--ink)}
     const body={contents:[{role:'user',parts}]};
     if(o.webSearch)body.tools=[{google_search:{}}];else body.generationConfig={responseMimeType:'application/json'};
     let r;
-    try{const gu='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model())+':generateContent';
-      r=await fetch(gu,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key()},body:JSON.stringify(body),signal:o.signal});
+    const fast=o.modelTier==='quick'&&!(localStorage.getItem(M)||'').trim();
+    try{let gu='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(fast?'gemini-flash-lite-latest':model())+':generateContent';
+      if(fast){const r0=await fetch(gu,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key()},body:JSON.stringify(body),signal:o.signal});
+        if(r0.ok||r0.status===429){r=r0}else{gu='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model())+':generateContent'}}
+      if(!r)
+r=await fetch(gu,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key()},body:JSON.stringify(body),signal:o.signal});
       if(r.status===401||r.status===403)r=await fetch(gu+'?key='+encodeURIComponent(key()),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:o.signal})}
     catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};throw {code:'network',message:'인터넷 연결을 확인해 주세요.'}}
     if(!r.ok){const t=await r.text().catch(()=>'');if(r.status===429)throw {code:'rate_limited',message:'요청이 많아요. 잠시 후 다시 시도해 주세요.'};
@@ -1816,7 +1820,7 @@ const fetchRecipe=(q,signal)=>sample.json(`"${q}" 요리를 집에서 만드는 
 재료마다 "alts"에 맛이 크게 달라지지 않게 대신 쓸 수 있는 흔한 재료를 0~3개 쓰세요(예: 대파→쪽파, 삼겹살→목살, 우유→두유, 베이컨→햄). 맛을 정하는 핵심 재료(예: 김치찌개의 김치)는 alts를 빈 배열로.
 가장 일반적이고 대표적인 레시피 하나로 답하세요.
 요리명이 아니거나 모르는 요리면 {"error":"이유"}만 답하세요.
-JSON 하나로만 답하세요: {"name":"정확한 요리명","cuisine":"한식|중식|양식|일식|분식|아시안","minutes":조리분(정수),"level":"쉬움|보통|어려움","ingredients":[{"name":"재료명","amount":숫자,"unit":"단위","alts":["대체 재료"]}],"steps":["조리 단계 4~7개, 각 한 문장"]}`,{signal,cache:{gcTime:30*864e5}});
+JSON 하나로만 답하세요: {"name":"정확한 요리명","cuisine":"한식|중식|양식|일식|분식|아시안","minutes":조리분(정수),"level":"쉬움|보통|어려움","ingredients":[{"name":"재료명","amount":숫자,"unit":"단위","alts":["대체 재료"]}],"steps":["조리 단계 4~7개, 각 한 문장"]}`,{signal,cache:{gcTime:30*864e5},modelTier:'quick'});
 async function addRecipeReq(q){if(!db)return false;try{await db.doc('recipeReq/'+encodeURIComponent(rKey(q))).set({q:String(q).slice(0,40),ts:Date.now(),by:myId||''});return true}catch(e){return false}}
 let reqBusy=false;
 async function serveRecipeReqs(){
@@ -1833,18 +1837,21 @@ async function dishSearch(q){
   if(!sample){const bb=b||BASE.find(r=>r[0].includes(q)||q.includes(r[0]));const asked=await addRecipeReq(q);
     const note=asked?'이 기기에서는 AI를 쓸 수 없어 기본 정보로 보여드려요. 레시피를 요청해 뒀어요. AI를 쓸 수 있는 기기에서 앱을 열면 자세한 레시피가 채워져요. 그때 다시 검색해 보세요.':'이 기기에서는 AI를 쓸 수 없어 기본 정보로 보여드려요.';
     openDish(bb?toDish(bb[0],bb[1],[],bb[2],'',bb[3]||'한식',note):toDish(q,[],[],'','','',note));return}
-  openSheet(`<h3>${esc(q)}</h3><p class="lead"><span class="spin"></span>필요한 재료와 만드는 법을 찾고 있어요. 10~30초 걸려요.</p>`);
+  if(b)openDish(toDish(b[0],b[1],[],b[2],'',b[3]||'한식','만드는 법을 불러오는 중이에요…'));
+  else openSheet(`<h3>${esc(q)}</h3><p class="lead"><span class="spin"></span>필요한 재료와 만드는 법을 찾고 있어요. 보통 5~10초 걸려요.</p>`);
   if(dsCtl)dsCtl.abort();const ctl=dsCtl=new AbortController();const x=$('#panel .x');if(x)x.addEventListener('click',()=>ctl.abort());
   try{
     const r=await fetchRecipe(q,ctl.signal);
+    if((!r||r.error||!Array.isArray(r.ingredients))&&b){toast('자세한 만드는 법은 못 찾았어요. 기본 재료로 보여드려요.');return}
     if(!r||r.error||!Array.isArray(r.ingredients)){openSheet(`<h3>${esc(q)}</h3><p class="lead">${esc(r&&r.error?String(r.error).slice(0,80):'레시피를 찾지 못했어요.')} 다른 이름으로 검색해 보세요.</p><div class="grp"><a class="cell" href="${esc(ytSearch(q))}" target="_blank" rel="noopener"><span class="tx">유튜브에서 "${esc(q)} 레시피" 검색</span>${I('i-chev','chev')}</a></div>`);return}
     const name=String(r.name||q).slice(0,30);
     saveRecipe(q,r);if(rKey(name)!==rKey(q))saveRecipe(name,r);
-    showRecipe(q,r);
+    if(!b||!$('#sheet').hidden)showRecipe(q,r);
     try{const h=lsGet('frg-ds')||[];lsSet('frg-ds',[name,...h.filter(x=>x!==name)].slice(0,8));rDsList()}catch(e){}
   }catch(err){
     if(err&&err.code==='cancelled')return;
     const m={not_granted:'설정에서 Gemini API 키를 넣어야 검색할 수 있어요.',rate_limited:'요청이 많아요. 잠시 후 다시 시도해 주세요.'}[err&&err.code]||'찾지 못했어요. 다시 시도해 주세요.';
+    if(b){toast(m);return}
     openSheet(`<h3>${esc(q)}</h3><p class="lead">${esc(m)}</p>`);
   }
 }
