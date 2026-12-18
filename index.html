@@ -701,6 +701,11 @@ main,.wrap{padding:0 17px}
 .gsteps .btn{margin-top:6px}
 .gsteps .gk{display:flex;gap:6px;width:100%;margin-top:6px}
 .gsteps .gk input{flex:1;min-width:0;height:40px;border-radius:12px;border:1px solid var(--sep,rgba(0,0,0,.15));padding:0 12px;font:inherit;background:light-dark(#fff,rgb(255 255 255/.06));color:inherit}
+
+.gfeat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 2px}
+.gfeat span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:light-dark(rgb(255 255 255/.85),rgb(255 255 255/.07));font-size:11.5px;font-weight:600;line-height:1.25;text-align:center}
+.gfeat i{font-style:normal;font-size:22px;line-height:1}
+#panel .gfeat{margin:4px 0 6px}
 </style>
 </head>
 <body>
@@ -1053,7 +1058,7 @@ function toast(m,undo){const t=$('#toast');t.innerHTML='';const s=document.creat
   t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true;tUndo=null},undo?5000:2400)}
 function openSheet(html){$('#panel').innerHTML=`<div class="grab"></div><button class="x" data-close aria-label="닫기">${I('i-x')}</button>`+html;$('#sheet').hidden=false;$('#panel').scrollTop=0}
 function gemSetup(){
-  openSheet(`<h3>✨ AI 기능 연결하기</h3><p class="lead">구글 Gemini를 연결하면 날씨 맞춤 추천, 요리 검색, 사진으로 재료 넣기를 쓸 수 있어요. 무료이고 1분이면 끝나요.</p>
+  openSheet(`<h3>✨ AI 추천 기능 연결하기</h3><p class="lead">구글 Gemini를 연결하면 아래 기능이 켜져요. 무료이고 1분이면 끝나요.</p><div class="gfeat"><span><i>🌤️</i>날씨 맞춤<br>메뉴 추천</span><span><i>🔍</i>먹고 싶은<br>요리 검색</span><span><i>📸</i>사진으로<br>재료 넣기</span><span><i>▶️</i>유튜브<br>레시피 찾기</span></div>
   <ol class="gsteps">
     <li><b>키 받으러 가기</b><span>아래 버튼을 누르고 구글 계정으로 로그인해요.</span><a class="btn sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio 열기 ↗</a></li>
     <li><b>"API 키 만들기" 누르기</b><span>나온 키(AIza…로 시작)를 복사해요.</span></li>
@@ -1306,7 +1311,7 @@ function rFridge(){
   const t=today(),h=new Date().getHours();
   const since=Object.values(S.logs).reduce((m,l)=>l.date<m?l.date:m,t);
   let r='';
-  if(!localStorage.getItem('frg-gkey'))r+=`<div class="ban"><span class="ic" style="--c:#4285f4">✨</span><div style="flex:1"><b>AI 기능 연결하기</b><p>Gemini를 연결하면 날씨 맞춤 추천, 요리 검색, 사진 인식을 쓸 수 있어요. 무료예요.</p><button class="btn pri sm" data-act="gemSetup">1분 만에 연결하기</button></div></div>`;
+  if(!localStorage.getItem('frg-gkey'))r+=`<div class="ban"><span class="ic" style="--c:#4285f4">✨</span><div style="flex:1"><b>AI 추천 기능 연결하기</b><p style="margin-bottom:8px">무료 · 1분이면 끝나요. 연결하면 이런 걸 할 수 있어요.</p><div class="gfeat"><span><i>🌤️</i>날씨 맞춤<br>메뉴 추천</span><span><i>🔍</i>먹고 싶은<br>요리 검색</span><span><i>📸</i>사진으로<br>재료 넣기</span><span><i>▶️</i>유튜브<br>레시피 찾기</span></div><button class="btn pri sm" data-act="gemSetup" style="margin-top:10px">지금 연결하기</button></div></div>`;
   if(!items().length)r+=starterHtml();
   const over=items().filter(i=>dleft(i)<=1).sort((a,b)=>a.exp.localeCompare(b.exp));
   if(over.length)r+=`<div class="ban"><span class="ic" style="--c:var(--red)">${I('i-warn')}</span><div style="flex:1"><b>빨리 드셔야 해요</b><p>${over.map(i=>esc(i.name)+' '+ddTxt(dleft(i))).join(', ')}</p><button class="btn sm" data-act="cookSoon">이 재료로 추천받기</button></div></div>`;
