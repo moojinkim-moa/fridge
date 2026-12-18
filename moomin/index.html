@@ -848,6 +848,8 @@ h1,#ltH{font-weight:800;letter-spacing:-1px;color:var(--ink)}
 .seg.cz::-webkit-scrollbar{display:none}
 .seg.cz button{flex:none;gap:5px;padding:8px 13px;border-radius:999px;font-size:14px}
 .seg.cz button[aria-pressed=true]{box-shadow:none}
+.pic img.fph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#risoPhoto);opacity:0;transition:opacity .35s}
+.pic img.fph.on{opacity:1}
 </style>
 </head>
 <body>
@@ -1184,10 +1186,11 @@ function foodSvg(name){
 function risoDefs(){if(document.getElementById('riso'))return;document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="riso" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -14 6.2" result="spk"/><feComposite in="spk" in2="SourceGraphic" operator="in" result="dots"/><feComponentTransfer in="dots" result="d2"><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d2"/></feMerge></filter></defs></svg>')}
 function foodPic(name,size){
   risoDefs();
+  const fp=name?' data-fp="'+String(name).replace(/["&<>]/g,'')+'"':'';
   const {k,b}=foodSvg(name);
-  if(size==='sq')return `<span class="pic" aria-hidden="true" style="background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
-  if(size)return `<span class="pic" aria-hidden="true" style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.24)}px;background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
-  return `<span class="pic" aria-hidden="true" style="background:${FOOD_BG[k]}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${b}</svg></span>`;
+  if(size==='sq')return `<span class="pic" aria-hidden="true"${fp} style="background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
+  if(size)return `<span class="pic" aria-hidden="true"${fp} style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.24)}px;background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
+  return `<span class="pic" aria-hidden="true"${fp} style="background:${FOOD_BG[k]}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${b}</svg></span>`;
 }
 const appIcon=(name,size)=>foodPic(name,size||48);
 const appIconOld=(name,size)=>{const p=PAL[[...String(name)].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];return `<span class="app" style="--a1:${p[0]};--a2:${p[1]}${size?`;width:${size}px;height:${size}px;font-size:${Math.round(size*.45)}px;border-radius:${Math.round(size*.25)}px`:''}">${esc([...String(name)][0]||'?')}</span>`};
@@ -2163,6 +2166,67 @@ setTimeout(()=>{if(!localStorage.getItem('frg-gkey')&&!localStorage.getItem('frg
   db.doc('meta/settings').get().then(s=>{if(s.exists){const old=S.settings.city;Object.assign(S.settings,s.data());cache();render();if(S.settings.city!==old&&sample){home=null;loadHome(true)}}}).catch(()=>{});
 })();
 }
+</script>
+<script>
+/* 음식 사진 → 일러스트: 위키백과 대표 사진을 색 단계를 줄인 판화 일러스트처럼 바꿔 덮어요. 없으면 그린 일러스트 그대로. */
+(()=>{
+  const KEY='fridge-photos-v3',TTL_OK=60*864e5,TTL_NO=7*864e5;
+  let C={};try{C=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
+  const norm=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+  const big=u=>u?u.replace(/\/(\d+)px-/,'/500px-'):u;
+  const FX='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="risoPhoto" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">'
+   +'<feGaussianBlur stdDeviation="1.6"/><feColorMatrix type="saturate" values="1.35"/>'
+   +'<feComponentTransfer result="poster"><feFuncR type="discrete" tableValues=".1 .36 .6 .82 .97"/><feFuncG type="discrete" tableValues=".1 .36 .6 .82 .97"/><feFuncB type="discrete" tableValues=".1 .36 .6 .82 .97"/></feComponentTransfer>'
+   +'<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -14 6.2" result="spk"/>'
+   +'<feComposite in="spk" in2="poster" operator="in" result="dots"/><feComponentTransfer in="dots" result="d2"><feFuncA type="linear" slope=".22"/></feComponentTransfer>'
+   +'<feMerge><feMergeNode in="poster"/><feMergeNode in="d2"/></feMerge></filter></defs></svg>';
+  const fx=()=>{if(!document.getElementById('risoPhoto')&&document.body)document.body.insertAdjacentHTML('afterbegin',FX)};
+  const pend=new Map();
+  async function wikiSummary(t){
+    const r=await fetch('https://ko.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t),{headers:{accept:'application/json'}});
+    if(!r.ok)return null;const j=await r.json();
+    if(j.type==='disambiguation')return null;
+    const s=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
+    return s?big(s):null;
+  }
+  async function wikiSearch(n){
+    const u='https://ko.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrnamespace=0&prop=pageimages&piprop=thumbnail&pithumbsize=500&gsrsearch='+encodeURIComponent(n);
+    const r=await fetch(u);if(!r.ok)return null;const j=await r.json();
+    const ps=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
+    const nn=norm(n);
+    for(const p of ps){const t=norm(p.title);if(p.thumbnail&&t.length>=2&&(nn.includes(t)||t.includes(nn)))return p.thumbnail.source}
+    return null;
+  }
+  async function find(n){
+    const tries=[n,n.replace(/\s+/g,'')];
+    for(const t of [...new Set(tries)]){try{const u=await wikiSummary(t);if(u)return u}catch(e){}}
+    try{const u=await wikiSearch(n);if(u)return u}catch(e){}
+    // '계란 볶음밥' → '볶음밥'처럼 뒤쪽 단어로 한 번 더
+    const w=n.trim().split(/\s+/);if(w.length>1){try{const u=await wikiSummary(w[w.length-1]);if(u)return u}catch(e){}}
+    return null;
+  }
+  function get(n){
+    const c=C[n];if(c&&Date.now()-c.t<(c.u?TTL_OK:TTL_NO))return Promise.resolve(c.u);
+    if(pend.has(n))return pend.get(n);
+    const p=find(n).then(u=>{C[n]={u,t:Date.now()};save();pend.delete(n);return u}).catch(()=>{pend.delete(n);return null});
+    pend.set(n,p);return p;
+  }
+  function apply(el){
+    if(el.dataset.fpd)return;el.dataset.fpd='1';fx();
+    const n=el.dataset.fp;if(!n)return;
+    get(n).then(u=>{
+      if(!u||!el.isConnected||el.querySelector('img.fph'))return;
+      const im=new Image();im.className='fph';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+      im.onload=()=>{el.appendChild(im);requestAnimationFrame(()=>im.classList.add('on'))};
+      im.src=u;
+    });
+  }
+  const scan=root=>{(root.querySelectorAll?root:document).querySelectorAll('.pic[data-fp]:not([data-fpd])').forEach(apply)};
+  new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes)if(nd.nodeType===1){if(nd.matches&&nd.matches('.pic[data-fp]'))apply(nd);scan(nd)}}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',()=>scan(document));
+  scan(document);
+})();
 </script>
 </body>
 </html>
