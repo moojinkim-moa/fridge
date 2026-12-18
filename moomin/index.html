@@ -848,8 +848,6 @@ h1,#ltH{font-weight:800;letter-spacing:-1px;color:var(--ink)}
 .seg.cz::-webkit-scrollbar{display:none}
 .seg.cz button{flex:none;gap:5px;padding:8px 13px;border-radius:999px;font-size:14px}
 .seg.cz button[aria-pressed=true]{box-shadow:none}
-.pic img.fph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#risoPhoto);opacity:0;transition:opacity .35s}
-.pic img.fph.on{opacity:1}
 </style>
 </head>
 <body>
@@ -1085,113 +1083,85 @@ const isYT=u=>{try{const h=new URL(u).hostname.replace(/^www\.|^m\./,'');return 
 const ytSearch=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent('"'+n+'" 레시피');
 const I=(id,cls='')=>`<svg class="i ${cls}"><use href="#${id}"/></svg>`;
 const PAL=[['#34c759','#30b0c7'],['#ff9500','#ff5e3a'],['#5856d6','#af52de'],['#ff2d55','#ff6482'],['#007aff','#5ac8fa'],['#ffcc00','#ff9500'],['#30b0c7','#007aff'],['#a2845e','#c69c6d']];
-const FOOD_BG={stew:'#f5ecdf',soup:'#f5ecdf',rice:'#f5ecdf',noodle:'#f5ecdf',pan:'#f5ecdf',grill:'#f5ecdf',pancake:'#f5ecdf',tteok:'#f5ecdf',salad:'#f5ecdf',egg:'#f5ecdf',plate:'#f5ecdf'};
+const FOOD_BG={stew:'#ffe0d4',soup:'#fbe9cf',rice:'#e6f0d8',noodle:'#fff0c4',pan:'#dfe9f6',grill:'#f8ddd3',pancake:'#fff2bf',tteok:'#ffdcdc',salad:'#d9f0db',egg:'#fff3cc',plate:'#ebe5f6'};
 function foodKind(n){n=String(n);
-  if(/계란찜|달걀찜/.test(n))return ['stew','#f2b23a'];
+  if(/계란찜|달걀찜/.test(n))return ['stew','#f6c445'];
   if(/탕수육|꿔바로우|유린기|가라아게|카츠|깐풍|텐동|덴뿌라|튀김/.test(n))return ['grill'];
-  if(/마파|고추잡채|가지볶음|감바스|에그 인 헬|샥슈카|팟카파오/.test(n))return ['pan',/마파|감바스|에그 인 헬|샥슈카/.test(n)?'#d6452a':'#e2652f'];
+  if(/마파|고추잡채|가지볶음|감바스|에그 인 헬|샥슈카|팟카파오/.test(n))return ['pan',/마파|감바스|에그 인 헬|샥슈카/.test(n)?'#c8442a':'#c98b4a'];
   if(/팟타이|쌀국수|라멘|야키소바|소바|우동|짬뽕|미고랭|분짜|우육면|알리오|올리오|까르보|봉골레|뇨끼/.test(n))return ['noodle'];
   if(/동$|규동|돈부리|나시고랭|카오팟|루러우판|리조또|카레|커리|비리야니/.test(n))return ['rice'];
   if(/오코노미야키|오믈렛|토르티야|프렌치토스트|팬케이크/.test(n))return ['pancake'];
-  if(/미소|수프|스프|똠얌|포토푀/.test(n))return ['soup',/똠얌/.test(n)?'#e2652f':'#f2a66a'];
+  if(/미소|수프|스프|똠얌|포토푀/.test(n))return ['soup',/똠얌/.test(n)?'#e2662f':'#e8c48a'];
   if(/샐러드|월남쌈|포케/.test(n))return ['salad'];
   if(/떡볶이|떡꼬치|라볶이/.test(n))return ['tteok'];
   if(/라면|국수|면|파스타|스파게티|우동|짜장|짬뽕|소바|누들/.test(n))return ['noodle'];
   if(/밥|리조또|카레|커리|오므라이스|김밥|덮밥/.test(n))return ['rice'];
   const red=/김치|고추|매운|얼큰|부대|볶음탕|육개장|순두부|짜글이|제육|닭갈비/.test(n),brown=/된장|청국장/.test(n);
-  if(/찌개|전골|짜글이/.test(n))return ['stew',brown?'#b0602f':red?'#d6452a':'#e8873a'];
-  if(/국$|국\b|탕|수프|스프|국밥|해장|육개장|개장/.test(n))return ['soup',brown?'#b0602f':red?'#d6452a':'#f2a66a'];
+  if(/찌개|전골|짜글이/.test(n))return ['stew',brown?'#b8742f':red?'#d9442b':'#e9a64a'];
+  if(/국$|국\b|탕|수프|스프|국밥|해장/.test(n))return ['soup',brown?'#b8742f':red?'#d9442b':'#e8c48a'];
   if(/전$|부침|파전|빈대떡|계란말이|달걀말이|오믈렛|토스트|팬케이크|와플|전병/.test(n))return ['pancake'];
   if(/구이|삼겹|스테이크|갈비|생선|고등어|갈치|연어|꽁치|치킨|튀김|돈까스|돈가스|까스|너겟/.test(n))return ['grill'];
-  if(/볶음|제육|불고기|잡채|두루치기|조림|찜|닭갈비|강정/.test(n))return ['pan',red?'#d6452a':/불고기|간장|조림|찜닭|장조림/.test(n)?'#9a4f2c':'#e2652f'];
+  if(/볶음|제육|불고기|잡채|두루치기|조림|찜|닭갈비|강정/.test(n))return ['pan',red?'#c8442a':/불고기|간장|조림|찜닭|장조림/.test(n)?'#7a4a2b':'#c98b4a'];
   if(/샐러드|무침|나물|겉절이|샌드위치|포케|월남쌈/.test(n))return ['salad'];
   if(/계란|달걀|에그/.test(n))return ['egg'];
   return ['plate'];
 }
-/* 리소 인쇄 느낌: 코발트 블루 · 주황 · 살구 · 크림, 플랫 도형 + 오돌토돌한 질감 */
-const RZ={B:'#2b5ca8',O:'#e2652f',P:'#f6c3a3',PL:'#fbdcc8',C:'#fffaf2',G:'#5e9b74',Y:'#f2b23a',D:'#9a4f2c'};
-function rStripes(top,cx,rx,depth,step){let s='';for(let x=cx-rx+step/2;x<cx+rx;x+=step){const t=(x-cx)/rx;const yb=top+depth*Math.sqrt(Math.max(0,1-t*t))-2;if(yb>top+5)s+='M'+x.toFixed(1)+' '+(top+4)+'V'+yb.toFixed(1)}return '<path d="'+s+'" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>'}
-const rSmile=(x,y,c)=>'<path d="M'+(x-3.2)+' '+y+'q3.2 3 6.4 0" fill="none" stroke="'+c+'" stroke-width="1.3" stroke-linecap="round"/>';
-function rBowl(fill){ // 줄무늬 파란 그릇 + 얇은 테두리
-  return '<path d="M68 86h24l-2 8h-20z" fill="'+RZ.B+'"/><path d="M34 48Q36 90 80 90Q124 90 126 48Z" fill="'+RZ.B+'"/>'+rStripes(48,80,46,41,8)
-   +'<ellipse cx="80" cy="48" rx="46" ry="12" fill="#fff"/><ellipse cx="80" cy="48.5" rx="41" ry="9.5" fill="'+fill+'"/>'
-   +'<path d="M34 48Q34 8 80 8Q126 8 126 48" fill="none" stroke="'+RZ.B+'" stroke-width="1.2" opacity=".55"/>';
-}
-function rPlate(){return '<ellipse cx="80" cy="66" rx="58" ry="23" fill="'+RZ.B+'"/><ellipse cx="80" cy="64" rx="55" ry="20.5" fill="#fff"/><ellipse cx="80" cy="64" rx="44" ry="15" fill="none" stroke="'+RZ.B+'" stroke-width="1.2" opacity=".5"/>'}
-const rSteam='<path d="M66 26c-4-5 4-8 0-14M80 22c-4-5 4-8 0-14M94 26c-4-5 4-8 0-14" stroke="'+RZ.B+'" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".6"/>';
-const rRings=(pts)=>'<g fill="none" stroke="'+RZ.B+'" stroke-width="1.3">'+pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.4"/>').join('')+'</g>';
 function foodSvg(name){
-  const [k,c0]=foodKind(name),n=String(name),{B,O,P,PL,C,G,Y,D}=RZ;
+  const [k,c]=foodKind(name),n=String(name);
+  const sh='<ellipse cx="80" cy="91" rx="48" ry="5" fill="#000" opacity=".1"/>';
+  const steam='<path d="M64 30c-5-6 5-9 0-16M80 27c-5-6 5-9 0-16M96 30c-5-6 5-9 0-16" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>';
+  const onion='<g fill="none" stroke="#4fae4f" stroke-width="1.8"><circle cx="72" cy="55" r="2.6"/><circle cx="96" cy="51" r="2.6"/><circle cx="66" cy="48" r="2.2"/><circle cx="90" cy="57" r="2.2"/></g>';
+  const bowl='<path d="M33 48Q35 89 80 89Q125 89 127 48Z" fill="#fff"/><path d="M38 66Q80 80 122 66" stroke="#5b8def" stroke-width="3" fill="none" opacity=".5"/><ellipse cx="80" cy="48" rx="47" ry="12.5" fill="#fff"/><ellipse cx="80" cy="48" rx="47" ry="12.5" fill="none" stroke="#000" stroke-opacity=".07"/>';
+  const plate='<ellipse cx="80" cy="64" rx="56" ry="24" fill="#fff"/><ellipse cx="80" cy="62" rx="44" ry="17" fill="#f4f4f6"/>';
   let b='';
   if(k==='stew'||k==='soup'){
-    const c=c0||O;
-    if(k==='stew'){ // 뚝배기
-      b='<path d="M26 50h10M124 50h10" stroke="'+B+'" stroke-width="6" stroke-linecap="round"/><path d="M36 48Q38 88 80 88Q122 88 124 48Z" fill="'+B+'"/>'+rStripes(48,80,44,38,9)+'<ellipse cx="80" cy="48" rx="44" ry="11.5" fill="'+B+'"/><ellipse cx="80" cy="48.5" rx="39" ry="9" fill="'+c+'"/>';
-    }else b=rBowl(c);
-    if(c!==Y&&!/미역/.test(n))b+='<g fill="'+C+'"><rect x="60" y="43" width="11" height="8" rx="2"/><rect x="86" y="45" width="11" height="8" rx="2"/></g>'+rSmile(65.5,47.5,P)+rSmile(91.5,49.5,P);
-    if(/미역/.test(n))b+='<path d="M56 48q8-5 16 0t16 0 16 0" stroke="'+G+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
-    if(c===Y)b+='<g fill="'+C+'"><circle cx="70" cy="47" r="3"/><circle cx="90" cy="50" r="2.6"/></g>';
-    b+=rRings([[74,51],[80,46],[100,47],[56,49]])+rSteam;
+    b=sh+'<path d="M35 50Q37 87 80 87Q123 87 125 50Z" fill="#3e2620"/><path d="M27 52h10M123 52h10" stroke="#3e2620" stroke-width="6" stroke-linecap="round"/><ellipse cx="80" cy="50" rx="45" ry="13" fill="#5b3529"/><ellipse cx="80" cy="51" rx="39" ry="10" fill="'+c+'"/>';
+    b+=k==='stew'&&c!=='#f6c445'?'<g fill="#fff8ec"><rect x="62" y="46" width="10" height="8" rx="1.6"/><rect x="85" y="48" width="10" height="8" rx="1.6"/><rect x="74" y="51" width="9" height="7" rx="1.5"/></g>':'';
+    b+=/미역/.test(n)?'<g fill="#2f4a2a"><path d="M58 50q8-6 16 0t16 0"/><path d="M70 55q8-5 16 0t14 0"/></g>':'';
+    b+=c==='#b8742f'?'<g fill="#bfe08f"><path d="M66 49a6 6 0 0 1 12 0z"/><path d="M84 54a6 6 0 0 1 12 0z"/></g>':'';
+    b+=onion+steam;
   }else if(k==='noodle'){
-    const br=/짜장/.test(n)?'#4a2c22':/라면|짬뽕|매운|얼큰/.test(n)?O:/토마토|로제/.test(n)?'#d6452a':/크림|까르보/.test(n)?C:/냉면/.test(n)?PL:'#f2a66a';
-    b=rBowl(br)+'<g fill="none" stroke="'+(br===C||br===PL?'#e7b48f':P)+'" stroke-width="2" stroke-linecap="round"><path d="M46 47q4-4 8 0t8 0 8 0 8 0 8 0 8 0 8 0"/><path d="M50 52q4-4 8 0t8 0 8 0 8 0 8 0 8 0"/></g>'
-      +'<path d="M94 47a9 9 0 0 1 18 0z" fill="#fff"/><path d="M98 47a5 5 0 0 1 10 0z" fill="'+Y+'"/>'
-      +rRings([[66,45],[72,50],[60,51]])+'<path d="M104 4L120 44M112 3L126 42" stroke="'+D+'" stroke-width="2.4" stroke-linecap="round"/>'+rSteam;
+    const br=/짜장/.test(n)?'#4a2a17':/라면|짬뽕|매운|얼큰/.test(n)?'#e2662f':/토마토|로제/.test(n)?'#d9482b':/크림|까르보/.test(n)?'#f3e2c0':/냉면/.test(n)?'#d8c7a3':'#efc988';
+    b=sh+bowl+'<ellipse cx="80" cy="49" rx="41" ry="9.5" fill="'+br+'"/><g fill="none" stroke="#ffe39a" stroke-width="2.4" stroke-linecap="round"><path d="M48 47q5-4 10 0t10 0 10 0 10 0 10 0 10 0"/><path d="M52 52q5-4 10 0t10 0 10 0 10 0 10 0"/></g><ellipse cx="99" cy="46" rx="8" ry="5.5" fill="#fff"/><circle cx="99" cy="46" r="3.4" fill="#ffb52e"/>'+onion+'<path d="M106 6L126 50M114 4L132 47" stroke="#c48a4a" stroke-width="3.2" stroke-linecap="round"/>'+steam;
   }else if(k==='rice'){
-    if(/김밥/.test(n)){
-      b=rPlate()+[[58,60,G],[82,62,O],[106,58,Y]].map(([x,y,cc])=>'<circle cx="'+x+'" cy="'+y+'" r="11.5" fill="#26324a"/><circle cx="'+x+'" cy="'+y+'" r="8.6" fill="'+C+'"/><circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+cc+'"/>').join('');
-    }else{
-      const m=/김치|제육/.test(n)?'#f0956a':/볶음|오므라이스|나시고랭|카오팟/.test(n)?'#f6c46a':'#fbe1cd';
-      b=rBowl(m)+'<path d="M40 48Q80 10 120 48Z" fill="'+m+'"/><g fill="#fff" opacity=".75"><ellipse cx="62" cy="38" rx="2" ry="1.1"/><ellipse cx="84" cy="27" rx="2" ry="1.1"/><ellipse cx="98" cy="40" rx="2" ry="1.1"/><ellipse cx="74" cy="43" rx="2" ry="1.1"/></g>';
-      if(/비빔/.test(n))b+='<circle cx="62" cy="40" r="6.5" fill="'+G+'"/><circle cx="98" cy="40" r="6.5" fill="'+O+'"/><circle cx="74" cy="30" r="5.5" fill="'+D+'"/><path d="M80 30a10 7 0 0 1 20 0a10 7 0 0 1-20 0z" fill="#fff"/><circle cx="90" cy="30" r="3.5" fill="'+Y+'"/>';
-      else if(/카레|커리|덮밥|짜장|동$|규동|돈부리|루러우판/.test(n))b+='<path d="M80 20Q108 24 120 48H80Z" fill="'+(/짜장|루러우/.test(n)?'#4a2c22':/카레|커리/.test(n)?'#e0942e':D)+'"/><g fill="'+P+'"><rect x="92" y="33" width="8" height="6" rx="2"/><rect x="104" y="40" width="7" height="5" rx="2"/></g>'+rSmile(96,37,O);
-      else if(/오므라이스/.test(n))b+='<path d="M42 47Q80 14 118 47Z" fill="'+Y+'"/><path d="M58 34q5-5 10 0t10 0 10 0 10 0" stroke="#d6452a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+rSmile(80,40,'#c98a1e');
-      else b+='<path d="M78 30a10 7 0 0 1 20 0a10 7 0 0 1-20 0z" fill="#fff"/><circle cx="88" cy="30" r="3.8" fill="'+Y+'"/>'+rRings([[68,38],[74,43]]);
-    }
+    const m=/김치|제육/.test(n)?'#f08a5d':/볶음|오므라이스/.test(n)?'#f6d77a':'#fffaf0';
+    b=sh+bowl+'<path d="M40 49Q80 12 120 49Z" fill="'+m+'"/><g fill="#000" opacity=".06"><ellipse cx="66" cy="38" rx="2.4" ry="1.3"/><ellipse cx="86" cy="31" rx="2.4" ry="1.3"/><ellipse cx="98" cy="42" rx="2.4" ry="1.3"/><ellipse cx="74" cy="44" rx="2.4" ry="1.3"/></g>';
+    if(/비빔/.test(n))b+='<g><circle cx="64" cy="40" r="7" fill="#4caf50"/><circle cx="96" cy="40" r="7" fill="#f08a24"/><circle cx="80" cy="44" r="6" fill="#e9d38a"/><circle cx="72" cy="30" r="6" fill="#8b4a2b"/><ellipse cx="88" cy="29" rx="9" ry="6" fill="#fff"/><circle cx="88" cy="29" r="3.6" fill="#ffb52e"/></g>';
+    else if(/카레|커리|덮밥|짜장/.test(n))b+='<path d="M80 22Q106 26 120 49H80Z" fill="'+(/짜장/.test(n)?'#4a2a17':/카레|커리/.test(n)?'#d08a1f':'#a8552c')+'"/><g fill="#f3a35c"><rect x="92" y="34" width="7" height="6" rx="1.5"/><rect x="104" y="41" width="6" height="5" rx="1.5"/></g><g fill="#6bbf59"><circle cx="98" cy="44" r="2"/></g>';
+    else if(/오므라이스/.test(n))b+='<path d="M42 48Q80 14 118 48Z" fill="#ffd35a"/><path d="M58 36q6-6 11 0t11 0 11 0 11 0" stroke="#d9342b" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    else if(/김밥/.test(n))b=sh+plate+'<g><circle cx="62" cy="58" r="12" fill="#1f2a1e"/><circle cx="62" cy="58" r="9" fill="#fffaf0"/><circle cx="62" cy="58" r="3.4" fill="#f08a24"/><circle cx="88" cy="60" r="12" fill="#1f2a1e"/><circle cx="88" cy="60" r="9" fill="#fffaf0"/><circle cx="88" cy="60" r="3.4" fill="#4caf50"/><circle cx="108" cy="56" r="10" fill="#1f2a1e"/><circle cx="108" cy="56" r="7.5" fill="#fffaf0"/><circle cx="108" cy="56" r="3" fill="#ffd35a"/></g>';
+    else b+='<ellipse cx="88" cy="30" rx="10" ry="6.5" fill="#fff"/><circle cx="88" cy="30" r="4" fill="#ffb52e"/><g fill="#4fae4f"><circle cx="70" cy="36" r="2"/><circle cx="76" cy="41" r="1.8"/></g>';
   }else if(k==='tteok'){
-    b=rPlate()+'<path d="M40 62Q44 46 80 46Q116 46 120 62Q116 76 80 76Q44 76 40 62Z" fill="#d6452a"/>'
-      +[[52,54,-18],[78,52,12],[62,64,6],[90,64,-22]].map(([x,y,r])=>'<rect x="'+x+'" y="'+y+'" width="22" height="8" rx="4" fill="'+PL+'" transform="rotate('+r+' '+(x+11)+' '+(y+4)+')"/>').join('')
-      +rSmile(63,58,'#e7a07c')+rSmile(89,57,'#e7a07c')+'<path d="M102 52l9 3-7 6z" fill="'+Y+'"/>'+rRings([[72,72],[104,68]])+rSteam;
+    b=sh+plate+'<path d="M40 60Q44 44 80 44Q116 44 120 60Q116 76 80 76Q44 76 40 60Z" fill="#d93a2b"/><g fill="#fff3e4" stroke="#e8b9a0" stroke-width=".8"><rect x="52" y="52" width="22" height="7" rx="3.5" transform="rotate(-18 63 55)"/><rect x="78" y="50" width="22" height="7" rx="3.5" transform="rotate(12 89 53)"/><rect x="62" y="62" width="22" height="7" rx="3.5" transform="rotate(6 73 65)"/><rect x="90" y="62" width="20" height="7" rx="3.5" transform="rotate(-24 100 65)"/></g><path d="M100 50l9 3-7 6z" fill="#f2c27a"/>'+onion+steam;
   }else if(k==='pan'){
-    const pc=c0||O;
-    b='<path d="M120 62L152 52" stroke="'+B+'" stroke-width="7" stroke-linecap="round"/><ellipse cx="76" cy="62" rx="46" ry="23" fill="'+B+'"/><ellipse cx="76" cy="60" rx="40" ry="18" fill="#21477f"/>';
-    b+=/잡채/.test(n)?'<g fill="none" stroke="'+D+'" stroke-width="1.8" stroke-linecap="round"><path d="M46 58q10-8 20 0t20 0 20 0"/><path d="M50 64q10-8 20 0t20 0 18 0"/><path d="M54 54q10-6 20 0t20 0"/></g><g fill="'+O+'"><rect x="60" y="56" width="10" height="3" rx="1.5"/><rect x="88" y="62" width="10" height="3" rx="1.5"/></g>'
-      :[[50,52,-14],[72,49,10],[58,63,8],[84,61,-10]].map(([x,y,r])=>'<rect x="'+x+'" y="'+y+'" width="18" height="10" rx="5" fill="'+pc+'" transform="rotate('+r+' '+(x+9)+' '+(y+5)+')"/>').join('')+rSmile(81,55,PL)+rSmile(93,67,PL)
-        +'<g fill="'+PL+'"><path d="M98 50q8-2 10 6-6 2-10-6z"/><path d="M60 60q6-4 10 2-6 3-10-2z"/></g>';
-    b+='<g fill="'+G+'"><rect x="66" y="58" width="7" height="3" rx="1.5"/><rect x="100" y="56" width="7" height="3" rx="1.5" transform="rotate(30 103 57)"/></g>'+rSteam;
+    const pc=c||'#c98b4a';
+    b=sh+'<path d="M118 62L152 52" stroke="#2b2b2e" stroke-width="7" stroke-linecap="round"/><ellipse cx="76" cy="62" rx="46" ry="23" fill="#2f2f34"/><ellipse cx="76" cy="60" rx="40" ry="18.5" fill="#46464d"/>';
+    b+=/잡채/.test(n)?'<g fill="none" stroke="#8a5a33" stroke-width="2" stroke-linecap="round"><path d="M46 58q10-8 20 0t20 0 20 0"/><path d="M50 64q10-8 20 0t20 0 18 0"/><path d="M54 54q10-6 20 0t20 0"/></g><g fill="#f08a24"><rect x="60" y="56" width="10" height="3" rx="1.5"/><rect x="88" y="62" width="10" height="3" rx="1.5"/></g>':'<g fill="'+pc+'"><rect x="50" y="52" width="18" height="10" rx="4.5" transform="rotate(-14 59 57)"/><rect x="72" y="49" width="18" height="10" rx="4.5" transform="rotate(10 81 54)"/><rect x="58" y="63" width="18" height="10" rx="4.5" transform="rotate(8 67 68)"/><rect x="84" y="61" width="18" height="10" rx="4.5" transform="rotate(-10 93 66)"/></g><g fill="none" stroke="#fff6e8" stroke-width="2.2" stroke-linecap="round"><path d="M92 52q5 2 8 6"/><path d="M48 66q4 2 7 6"/></g>';
+    b+='<g fill="#4fae4f"><rect x="66" y="58" width="7" height="3" rx="1.5"/><rect x="96" y="56" width="7" height="3" rx="1.5" transform="rotate(30 99 57)"/><rect x="80" y="70" width="7" height="3" rx="1.5"/></g><g fill="#fff" opacity=".9"><circle cx="64" cy="54" r="1"/><circle cx="86" cy="66" r="1"/><circle cx="76" cy="58" r="1"/></g>'+steam;
   }else if(k==='grill'){
-    b='<ellipse cx="80" cy="65" rx="60" ry="23" fill="'+B+'"/><ellipse cx="80" cy="63" rx="57" ry="20.5" fill="#fff"/>';
-    if(/생선|고등어|갈치|연어|꽁치|조기|삼치/.test(n))b+='<path d="M36 62Q66 42 102 58L124 46V78L102 66Q66 82 36 62Z" fill="'+(/연어/.test(n)?'#f0956a':'#8fa9cf')+'"/><g stroke="'+B+'" stroke-width="1.4" stroke-linecap="round" opacity=".7"><path d="M60 52l-5 18M72 50l-5 20M84 52l-5 18"/></g><circle cx="46" cy="59" r="2.4" fill="'+B+'"/>'+rSmile(50,65,B)+'<path d="M108 74a8 8 0 0 1 16 0z" fill="'+Y+'"/>';
-    else if(/치킨|튀김|돈까스|돈가스|까스|너겟|강정|탕수육|꿔바로우|유린기|가라아게|카츠|깐풍|텐동|덴뿌라/.test(n)){
-      b+='<g fill="'+PL+'"><path d="M44 64c-4-10 6-16 12-12 4-8 16-6 16 2 8-2 12 8 6 12 2 8-8 12-14 8-6 6-16 2-14-4-8 0-10-6-6-6z"/><path d="M80 58c-2-9 8-14 14-9 5-6 16-2 14 6 8 2 8 12 0 12 0 8-10 10-14 4-6 4-16-2-12-8-4-2-4-5-2-5z"/></g>'
-        +rSmile(58,62,'#e7a07c')+rSmile(68,64,'#e7a07c')+rSmile(94,59,'#e7a07c')+'<path d="M112 46l8-10 2 7 7-2-6 9z" fill="'+O+'"/><path d="M110 70a9 9 0 0 1 14-8z" fill="'+G+'"/>';
-    }else{const m=/스테이크|갈비|소/.test(n)?D:'#e58d63';
-      b+='<rect x="44" y="50" width="62" height="11" rx="5.5" fill="'+m+'"/><rect x="44" y="64" width="62" height="11" rx="5.5" fill="'+m+'"/><path d="M50 55.5h50M50 69.5h50" stroke="'+PL+'" stroke-width="2" stroke-linecap="round"/>'+rSmile(75,58,PL)+'<path d="M110 54q14-6 14 8-10 6-14-8z" fill="'+G+'"/><circle cx="116" cy="72" r="4" fill="'+C+'" stroke="'+B+'" stroke-width="1"/>';}
+    b=sh+'<ellipse cx="80" cy="63" rx="58" ry="24" fill="#fff"/><ellipse cx="80" cy="63" rx="58" ry="24" fill="none" stroke="#000" stroke-opacity=".06"/>';
+    if(/생선|고등어|갈치|연어|꽁치|조기|삼치/.test(n))b+='<path d="M38 62Q66 40 102 58L124 46V78L102 66Q66 84 38 62Z" fill="'+(/연어/.test(n)?'#f4926a':'#a9b6c2')+'"/><path d="M38 62Q66 40 102 58" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/><g stroke="#6b4b34" stroke-width="2.4" stroke-linecap="round" opacity=".7"><path d="M60 52l-6 18M74 50l-6 20M88 52l-6 18"/></g><circle cx="48" cy="58" r="2.6" fill="#222"/><circle cx="114" cy="80" r="9" fill="#ffe14d"/><circle cx="114" cy="80" r="6.5" fill="#fff5a8"/>';
+    else if(/치킨|튀김|돈까스|돈가스|까스|너겟|강정/.test(n))b+='<g fill="#e0a23b"><path d="M46 62q4-16 20-14 14 2 12 16-4 12-18 10-16-2-14-12z"/><path d="M80 56q6-14 22-10 14 4 10 18-4 10-18 8-16-2-14-16z"/><path d="M66 70q6-8 18-6 10 2 8 10-4 6-14 6-14-2-12-10z"/></g><g fill="#c9862a" opacity=".7"><circle cx="58" cy="58" r="1.6"/><circle cx="96" cy="54" r="1.6"/><circle cx="72" cy="66" r="1.6"/><circle cx="104" cy="62" r="1.6"/></g><g fill="#7fc36a"><circle cx="118" cy="62" r="7"/><circle cx="112" cy="70" r="6"/></g>';
+    else b+='<g><rect x="44" y="50" width="62" height="11" rx="5" fill="'+(/스테이크|갈비|소/.test(n)?'#7a3b22':'#d98a6a')+'"/><rect x="44" y="64" width="62" height="11" rx="5" fill="'+(/스테이크|갈비|소/.test(n)?'#8a4528':'#dc9070')+'"/><path d="M48 55h54M48 69h54" stroke="#f7dcc7" stroke-width="2.4" opacity=".85"/><g stroke="#5a2e1a" stroke-width="2.2" opacity=".55" stroke-linecap="round"><path d="M58 50l-4 11M74 50l-4 11M90 50l-4 11M58 64l-4 11M74 64l-4 11M90 64l-4 11"/></g></g><g fill="#7fc36a"><path d="M110 52q14-6 14 8-10 6-14-8z"/></g><circle cx="116" cy="72" r="4" fill="#f0e2c0"/>';
   }else if(k==='pancake'){
-    b=rPlate();
-    if(/계란말이|달걀말이/.test(n))b+=[44,69,94].map(x=>'<rect x="'+x+'" y="52" width="22" height="22" rx="7" fill="'+Y+'"/><path d="M'+(x+11)+' 63a4 4 0 1 1 4 4" fill="none" stroke="#fff" stroke-width="1.6"/>').join('')+rRings([[50,57],[86,68],[108,56]]);
-    else if(/토스트|팬케이크|와플/.test(n))b+='<rect x="52" y="44" width="56" height="38" rx="12" fill="'+O+'"/><rect x="57" y="49" width="46" height="29" rx="8" fill="'+P+'"/><rect x="72" y="55" width="16" height="12" rx="3" fill="#fff"/>'+rSmile(80,72,O);
-    else if(/오믈렛|오코노미야키|토르티야/.test(n))b+='<path d="M42 66Q46 44 80 44Q114 44 118 66Z" fill="'+Y+'"/><path d="M42 66Q80 74 118 66" stroke="#d89a20" stroke-width="1.6" fill="none"/>'+rSmile(72,56,'#c98a1e')+rSmile(90,56,'#c98a1e')+'<path d="M62 50q5-4 10 0t10 0 10 0" stroke="#d6452a" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-    else b+='<ellipse cx="80" cy="63" rx="42" ry="17" fill="'+O+'"/><ellipse cx="80" cy="62" rx="38" ry="14.5" fill="'+P+'"/><g stroke="'+B+'" stroke-width="1.8" stroke-linecap="round"><path d="M56 58l18 4M86 54l20 5M64 68l18 3"/></g><g fill="'+O+'"><circle cx="70" cy="60" r="2.2"/><circle cx="96" cy="66" r="2.4"/></g>'+rSmile(82,62,'#e7a07c');
+    b=sh+plate;
+    if(/계란말이|달걀말이/.test(n))b+='<g><rect x="44" y="50" width="22" height="22" rx="7" fill="#ffd34d"/><rect x="69" y="50" width="22" height="22" rx="7" fill="#ffd34d"/><rect x="94" y="50" width="22" height="22" rx="7" fill="#ffd34d"/><g fill="none" stroke="#f0a930" stroke-width="1.8"><path d="M55 61a4 4 0 1 1 4 4"/><path d="M80 61a4 4 0 1 1 4 4"/><path d="M105 61a4 4 0 1 1 4 4"/></g><g fill="#5cb85c"><circle cx="50" cy="56" r="1.4"/><circle cx="86" cy="66" r="1.4"/><circle cx="108" cy="55" r="1.4"/></g></g>';
+    else if(/토스트|팬케이크|와플/.test(n))b+='<rect x="52" y="42" width="56" height="40" rx="12" fill="#d99a4e"/><rect x="57" y="47" width="46" height="31" rx="8" fill="#f6d38d"/><rect x="72" y="54" width="16" height="12" rx="3" fill="#fff3c2"/>';
+    else b+='<ellipse cx="80" cy="61" rx="42" ry="18" fill="#e9b145"/><ellipse cx="80" cy="60" rx="38" ry="15.5" fill="#f4c95d"/><g stroke="#4fae4f" stroke-width="3" stroke-linecap="round"><path d="M56 56l18 4M84 52l20 5M64 66l18 3"/></g><g fill="#c0702c" opacity=".6"><circle cx="70" cy="58" r="2.2"/><circle cx="96" cy="64" r="2.4"/><circle cx="88" cy="56" r="1.8"/></g><g fill="#e2452c"><circle cx="78" cy="64" r="1.6"/><circle cx="100" cy="58" r="1.6"/></g>';
   }else if(k==='salad'){
-    b='<path d="M34 50Q36 88 80 88Q124 88 126 50Z" fill="'+B+'"/>'+rStripes(50,80,46,38,8)+'<ellipse cx="80" cy="50" rx="46" ry="12" fill="#fff"/>'
-      +'<ellipse cx="62" cy="44" rx="15" ry="8" fill="'+G+'" transform="rotate(-20 62 44)"/><ellipse cx="96" cy="43" rx="15" ry="8" fill="#7fb48f" transform="rotate(18 96 43)"/><ellipse cx="80" cy="38" rx="14" ry="8" fill="#4d8a62"/>'
-      +'<circle cx="88" cy="50" r="5" fill="'+O+'"/><circle cx="58" cy="52" r="4.4" fill="'+O+'"/>'+rSmile(88,50,PL)+'<rect x="98" y="47" width="9" height="5" rx="1.5" fill="'+C+'"/>';
+    b=sh+'<path d="M33 50Q35 88 80 88Q125 88 127 50Z" fill="#fff"/><ellipse cx="80" cy="50" rx="47" ry="12" fill="#fff"/><g><ellipse cx="62" cy="44" rx="15" ry="8" fill="#5cb85c" transform="rotate(-20 62 44)"/><ellipse cx="96" cy="43" rx="15" ry="8" fill="#7cc576" transform="rotate(18 96 43)"/><ellipse cx="80" cy="38" rx="14" ry="8" fill="#3e9b48"/><ellipse cx="72" cy="50" rx="13" ry="6" fill="#9bd58c"/></g><g fill="#e8412c"><circle cx="88" cy="50" r="5"/><circle cx="58" cy="52" r="4.4"/></g><g fill="#f5f0d5"><rect x="98" y="48" width="9" height="5" rx="1.5"/></g>';
   }else if(k==='egg'){
-    b=rPlate()+'<path d="M52 62q-6-16 14-18 10-10 24-2 18-2 18 14 6 14-16 18-12 6-26 2-20 0-14-14z" fill="#fff" stroke="'+B+'" stroke-width="1" stroke-opacity=".4"/><circle cx="80" cy="58" r="9" fill="'+Y+'"/>'+rSmile(80,59,'#c98a1e');
+    b=sh+plate+'<path d="M52 60q-6-16 14-18 10-10 24-2 18-2 18 14 6 14-16 18-12 6-26 2-20 0-14-14z" fill="#fff"/><circle cx="80" cy="58" r="9" fill="#ffb52e"/><circle cx="77" cy="55" r="2.6" fill="#fff" opacity=".6"/>';
   }else{
-    b=rPlate()+'<path d="M46 62Q48 34 80 34Q112 34 114 62Z" fill="'+P+'"/><path d="M46 62Q80 66 114 62" stroke="'+O+'" stroke-width="2" fill="none"/>'+rSmile(72,50,O)+rSmile(88,50,O)+'<circle cx="80" cy="31" r="4" fill="'+O+'"/>';
+    b=sh+plate+'<path d="M42 62Q44 30 80 30Q116 30 118 62Z" fill="#d7dbe2"/><path d="M48 56Q52 36 74 34" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="80" cy="27" r="4.4" fill="#c2c7d0"/><rect x="40" y="60" width="80" height="4" rx="2" fill="#c2c7d0"/>';
   }
-  return {k,b:'<g filter="url(#riso)">'+b+'</g>'};
+  return {k,b};
 }
-function risoDefs(){if(document.getElementById('riso'))return;document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="riso" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -14 6.2" result="spk"/><feComposite in="spk" in2="SourceGraphic" operator="in" result="dots"/><feComponentTransfer in="dots" result="d2"><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d2"/></feMerge></filter></defs></svg>')}
 function foodPic(name,size){
-  risoDefs();
-  const fp=name?' data-fp="'+String(name).replace(/["&<>]/g,'')+'"':'';
   const {k,b}=foodSvg(name);
-  if(size==='sq')return `<span class="pic" aria-hidden="true"${fp} style="background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
-  if(size)return `<span class="pic" aria-hidden="true"${fp} style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.24)}px;background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
-  return `<span class="pic" aria-hidden="true"${fp} style="background:${FOOD_BG[k]}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${b}</svg></span>`;
+  if(size==='sq')return `<span class="pic" aria-hidden="true" style="background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
+  if(size)return `<span class="pic" aria-hidden="true" style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.24)}px;background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
+  return `<span class="pic" aria-hidden="true" style="background:${FOOD_BG[k]}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${b}</svg></span>`;
 }
 const appIcon=(name,size)=>foodPic(name,size||48);
 const appIconOld=(name,size)=>{const p=PAL[[...String(name)].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];return `<span class="app" style="--a1:${p[0]};--a2:${p[1]}${size?`;width:${size}px;height:${size}px;font-size:${Math.round(size*.45)}px;border-radius:${Math.round(size*.25)}px`:''}">${esc([...String(name)][0]||'?')}</span>`};
@@ -2167,67 +2137,6 @@ setTimeout(()=>{if(!localStorage.getItem('frg-gkey')&&!localStorage.getItem('frg
   db.doc('meta/settings').get().then(s=>{if(s.exists){const old=S.settings.city;Object.assign(S.settings,s.data());cache();render();if(S.settings.city!==old&&sample){home=null;loadHome(true)}}}).catch(()=>{});
 })();
 }
-</script>
-<script>
-/* 음식 사진 → 일러스트: 위키백과 대표 사진을 색 단계를 줄인 판화 일러스트처럼 바꿔 덮어요. 없으면 그린 일러스트 그대로. */
-(()=>{
-  const KEY='fridge-photos-v3',TTL_OK=60*864e5,TTL_NO=7*864e5;
-  let C={};try{C=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
-  const norm=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
-  const big=u=>u?u.replace(/\/(\d+)px-/,'/500px-'):u;
-  const FX='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="risoPhoto" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">'
-   +'<feGaussianBlur stdDeviation="1.6"/><feColorMatrix type="saturate" values="1.35"/>'
-   +'<feComponentTransfer result="poster"><feFuncR type="discrete" tableValues=".1 .36 .6 .82 .97"/><feFuncG type="discrete" tableValues=".1 .36 .6 .82 .97"/><feFuncB type="discrete" tableValues=".1 .36 .6 .82 .97"/></feComponentTransfer>'
-   +'<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -14 6.2" result="spk"/>'
-   +'<feComposite in="spk" in2="poster" operator="in" result="dots"/><feComponentTransfer in="dots" result="d2"><feFuncA type="linear" slope=".22"/></feComponentTransfer>'
-   +'<feMerge><feMergeNode in="poster"/><feMergeNode in="d2"/></feMerge></filter></defs></svg>';
-  const fx=()=>{if(!document.getElementById('risoPhoto')&&document.body)document.body.insertAdjacentHTML('afterbegin',FX)};
-  const pend=new Map();
-  async function wikiSummary(t){
-    const r=await fetch('https://ko.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t),{headers:{accept:'application/json'}});
-    if(!r.ok)return null;const j=await r.json();
-    if(j.type==='disambiguation')return null;
-    const s=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
-    return s?big(s):null;
-  }
-  async function wikiSearch(n){
-    const u='https://ko.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrnamespace=0&prop=pageimages&piprop=thumbnail&pithumbsize=500&gsrsearch='+encodeURIComponent(n);
-    const r=await fetch(u);if(!r.ok)return null;const j=await r.json();
-    const ps=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
-    const nn=norm(n);
-    for(const p of ps){const t=norm(p.title);if(p.thumbnail&&t.length>=2&&(nn.includes(t)||t.includes(nn)))return p.thumbnail.source}
-    return null;
-  }
-  async function find(n){
-    const tries=[n,n.replace(/\s+/g,'')];
-    for(const t of [...new Set(tries)]){try{const u=await wikiSummary(t);if(u)return u}catch(e){}}
-    try{const u=await wikiSearch(n);if(u)return u}catch(e){}
-    // '계란 볶음밥' → '볶음밥'처럼 뒤쪽 단어로 한 번 더
-    const w=n.trim().split(/\s+/);if(w.length>1){try{const u=await wikiSummary(w[w.length-1]);if(u)return u}catch(e){}}
-    return null;
-  }
-  function get(n){
-    const c=C[n];if(c&&Date.now()-c.t<(c.u?TTL_OK:TTL_NO))return Promise.resolve(c.u);
-    if(pend.has(n))return pend.get(n);
-    const p=find(n).then(u=>{C[n]={u,t:Date.now()};save();pend.delete(n);return u}).catch(()=>{pend.delete(n);return null});
-    pend.set(n,p);return p;
-  }
-  function apply(el){
-    if(el.dataset.fpd)return;el.dataset.fpd='1';fx();
-    const n=el.dataset.fp;if(!n)return;
-    get(n).then(u=>{
-      if(!u||!el.isConnected||el.querySelector('img.fph'))return;
-      const im=new Image();im.className='fph';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
-      im.onload=()=>{el.appendChild(im);requestAnimationFrame(()=>im.classList.add('on'))};
-      im.src=u;
-    });
-  }
-  const scan=root=>{(root.querySelectorAll?root:document).querySelectorAll('.pic[data-fp]:not([data-fpd])').forEach(apply)};
-  new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes)if(nd.nodeType===1){if(nd.matches&&nd.matches('.pic[data-fp]'))apply(nd);scan(nd)}}).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',()=>scan(document));
-  scan(document);
-})();
 </script>
 </body>
 </html>
