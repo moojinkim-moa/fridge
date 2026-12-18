@@ -708,6 +708,148 @@ main,.wrap{padding:0 17px}
 .gfeat span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:light-dark(rgb(255 255 255/.85),rgb(255 255 255/.07));font-size:11.5px;font-weight:600;line-height:1.25;text-align:center}
 .gfeat i{font-style:normal;font-size:22px;line-height:1}
 #panel .gfeat{margin:4px 0 6px}
+
+/* ===== Imprint 스타일: 흰 바탕 · 굵은 검정 타이포 · 플랫 카드 · 비비드 포인트 ===== */
+:root{
+--bg:light-dark(#ffffff,#0e0e11);
+--ink:light-dark(#111114,#f5f5f7);
+--label:var(--ink);
+--sec:light-dark(#6e6e78,#a1a1aa);
+--ter:light-dark(#b4b4bd,#5c5c66);
+--line:light-dark(#ececf1,#26262c);
+--soft:light-dark(#f6f6f9,#18181c);
+--cell:light-dark(#ffffff,#16161a);
+--cell2:var(--soft);
+--glass:var(--cell);
+--glass-bd:var(--line);
+--glass-hi:transparent;
+--glass-sh:none;
+--bar:light-dark(rgb(255 255 255/.94),rgb(18 18 22/.94));
+--sep:var(--line);
+--fill:light-dark(#f1f1f5,#222228);
+--tint:light-dark(#ff5a36,#ff7a59);
+--tintbg:light-dark(#fff0eb,rgb(255 122 89/.16));
+--violet:light-dark(#6b4cf6,#9b85ff);
+--violetbg:light-dark(#f1edff,rgb(155 133 255/.16));
+--pink:light-dark(#e5488a,#ff7eb3);
+--yellow:#ffc93c;
+--grad:linear-gradient(90deg,#ff8a3d,#ff5a7a 50%,#8b5cf6);
+--blur:none;
+}
+body{background:var(--bg);color:var(--ink);letter-spacing:-.3px}
+body::before{display:none!important}
+
+/* 공통 표면: 유리 → 플랫 흰 카드 + 얇은 테두리 */
+.grp,.tile,.ban,.dish,.sl .sub,.dcard,.mgal .mc,.need,.lgd summary,.dempty,.zone,.field,.seg,.ac,.memo,.cb,.btn,.cp,.rb2,.chip,.stabs button{
+-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.grp,.tile,.ban,.dish,.sl .sub,.dcard,.mgal .mc,.need,.lgd summary,.dempty,.zone,.field,.seg,.ac{
+background:var(--cell);border:1.5px solid var(--line);box-shadow:none}
+.grp{border-radius:22px}
+.grp .cell+.cell::before,.cell::after{border-color:var(--line)}
+
+/* 타이포 */
+h1,#ltH{font-weight:800;letter-spacing:-1px;color:var(--ink)}
+.pt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--tint)}
+.lt .d{color:var(--sec);font-weight:700;letter-spacing:-.1px}
+.hd h2{font-size:22px;font-weight:800;letter-spacing:-.7px}
+.hd .s{color:var(--violet);font-weight:700}
+.gh{color:var(--sec);font-weight:700;letter-spacing:-.1px}
+.cmt{font-weight:800;letter-spacing:-1px;color:var(--ink)}
+.cmt em{color:var(--tint);font-style:normal}
+
+/* 상단 아이콘 버튼 */
+.cb{background:var(--soft);border:1.5px solid var(--line);box-shadow:none;color:var(--ink)}
+
+/* 검색창 · 입력 */
+.field{border-radius:18px;background:var(--soft);border-color:transparent}
+.field input::placeholder{color:var(--ter)}
+.field .go,.addb{background:var(--ink);color:var(--bg);box-shadow:none;border-radius:999px;font-weight:700}
+
+/* 버튼: 검정 알약 */
+.btn{border-radius:999px;background:var(--soft);border:1.5px solid var(--line);box-shadow:none;font-weight:700}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
+.btn.pri:active{transform:scale(.98)}
+.btn.dst{color:var(--red);background:var(--soft)}
+.cp,.rb2{background:var(--soft);border:1.5px solid var(--line);box-shadow:none;border-radius:999px;font-weight:700}
+
+/* 칩 · 카테고리 탭: 흰 알약, 선택은 검정 */
+.chip,.stabs button,.cz button{background:var(--cell);border:1.5px solid var(--line);box-shadow:none!important;color:var(--ink);font-weight:700}
+.chip[aria-pressed=true],.stabs button[aria-selected=true],.cz button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.seg{background:var(--soft);border-color:transparent;border-radius:999px}
+.seg button{border-radius:999px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--cell);box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1.5px var(--line);border-radius:999px}
+
+/* 날씨 칩: 작은 보라 태그 */
+.wxs{background:var(--violetbg)!important;color:var(--violet)!important;box-shadow:none!important;font-weight:700;border-radius:999px}
+.wxs .ico{filter:none}
+
+/* 추천 카드 */
+.dish{border-radius:26px;overflow:hidden}
+.dish .pic{border-bottom:1.5px solid var(--line)}
+.dish .rk{background:var(--cell)!important;color:var(--ink)!important;border:1.5px solid var(--line);box-shadow:none;font-weight:800}
+.dish b{font-weight:800;letter-spacing:-.5px}
+.dish .m,.dish .r{color:var(--sec)}
+.ctag,.pill{background:transparent!important;color:var(--pink)!important;border:1.5px solid color-mix(in srgb,var(--pink) 45%,transparent);border-radius:999px;font-weight:700}
+.sl .sub{border-radius:22px}
+.sl .sub .n{background:var(--soft)!important;color:var(--ink)!important;font-weight:800}
+
+/* 통계 타일: 아이콘 동그라미 + 큰 숫자 */
+.tile{border-radius:22px}
+.tile b{font-weight:800;letter-spacing:-1px}
+.tile .ti{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,transparent)}
+
+/* 안내 배너 */
+.ban{border-radius:24px}
+.ban .ic{border-radius:14px}
+.gfeat span{background:var(--soft)}
+
+/* 메모장: 노란 포인트를 살린 플랫 카드 */
+.memo{background:light-dark(#fff9e6,rgb(255 201 60/.08));border:1.5px solid light-dark(#ffe7a3,rgb(255 201 60/.25));box-shadow:none}
+.memo .mf input{background:var(--cell);border:1.5px solid light-dark(#ffe7a3,rgb(255 201 60/.25))}
+.memo .mf .go{background:var(--ink);color:var(--bg);border-radius:999px}
+.memo .mi{box-shadow:none;border:1.5px solid light-dark(#ffe7a3,rgb(255 201 60/.25));border-radius:999px}
+
+/* 냉장고 칸 · 재료 타일 */
+.zone{border-radius:26px;background:var(--soft);border-color:transparent}
+.zh b{font-weight:800;letter-spacing:-.5px}
+.zh .zi{border-radius:12px}
+.it{background:var(--cell)!important;border:1.5px solid var(--line)!important;box-shadow:none!important;border-radius:18px}
+.it .nm{font-weight:700}
+.it .qt,.it .lb{color:var(--sec)}
+.it .bar{height:6px;border-radius:99px;background:var(--fill)}
+.it .bar i{border-radius:99px}
+.it.warn{border-color:color-mix(in srgb,var(--orange) 55%,transparent)!important;background:light-dark(#fff8ef,rgb(255 159 10/.06))!important}
+.it.bad{border-color:color-mix(in srgb,var(--red) 50%,transparent)!important;background:light-dark(#fff3f2,rgb(255 69 58/.06))!important}
+.it .mi{background:var(--soft);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+
+/* 진행 막대 · 미터: Imprint식 그라데이션 */
+.meter{background:var(--fill);border-radius:99px}
+.meter i{background:var(--grad);border-radius:99px}
+
+/* 하단 탭바: 떠 있는 흰 알약 */
+.tab{background:var(--bar);border:1.5px solid var(--line);box-shadow:0 10px 30px rgb(17 17 20/.10);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.tab button{color:var(--ter);font-weight:700}
+.tab button[aria-current=page]{background:var(--tintbg);color:var(--tint)}
+.qw.fix{background:var(--bar);border:1.5px solid var(--line);box-shadow:0 10px 30px rgb(17 17 20/.10)}
+.qw.fix .field{background:var(--soft)}
+
+/* 시트 · 토스트 */
+.panel{background:var(--bg);border-radius:28px 28px 0 0}
+.panel h3{font-weight:800;letter-spacing:-.7px}
+.mvz button{background:var(--cell);border:1.5px solid var(--line);box-shadow:none}
+.mvz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qgrid .btn{border-radius:18px}
+.toast{background:var(--ink);color:var(--bg);border-radius:999px;box-shadow:0 10px 30px rgb(0 0 0/.18)}
+.week .day.today b{background:var(--ink);color:var(--bg)}
+.week .day.sel b{box-shadow:0 0 0 2px var(--tint)}
+.nav{background:var(--bar);border-bottom:1.5px solid var(--line)}
+/* 나라별 요리: 가로로 넘기는 알약 칩 */
+.seg.cz{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:none;border:0;padding:2px 0;border-radius:0}
+.seg.cz::-webkit-scrollbar{display:none}
+.seg.cz button{flex:none;gap:5px;padding:8px 13px;border-radius:999px;font-size:14px}
+.seg.cz button[aria-pressed=true]{box-shadow:none}
+.pic img.fph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.pic img.fph.on{opacity:1}
 </style>
 </head>
 <body>
@@ -939,7 +1081,7 @@ const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const safeUrl=u=>{try{const x=new URL(String(u));return x.protocol==='https:'?x.href:null}catch(e){return null}};
 const isYT=u=>{try{const h=new URL(u).hostname.replace(/^www\.|^m\./,'');return h==='youtube.com'||h==='youtu.be'}catch(e){return false}};
-const ytSearch=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' 레시피');
+const ytSearch=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent('"'+n+'" 레시피');
 const I=(id,cls='')=>`<svg class="i ${cls}"><use href="#${id}"/></svg>`;
 const PAL=[['#34c759','#30b0c7'],['#ff9500','#ff5e3a'],['#5856d6','#af52de'],['#ff2d55','#ff6482'],['#007aff','#5ac8fa'],['#ffcc00','#ff9500'],['#30b0c7','#007aff'],['#a2845e','#c69c6d']];
 const FOOD_BG={stew:'#ffe0d4',soup:'#fbe9cf',rice:'#e6f0d8',noodle:'#fff0c4',pan:'#dfe9f6',grill:'#f8ddd3',pancake:'#fff2bf',tteok:'#ffdcdc',salad:'#d9f0db',egg:'#fff3cc',plate:'#ebe5f6'};
@@ -1018,9 +1160,10 @@ function foodSvg(name){
 }
 function foodPic(name,size){
   const {k,b}=foodSvg(name);
-  if(size==='sq')return `<span class="pic" aria-hidden="true" style="background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
-  if(size)return `<span class="pic" aria-hidden="true" style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.24)}px;background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
-  return `<span class="pic" aria-hidden="true" style="background:${FOOD_BG[k]}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${b}</svg></span>`;
+  const fp=name?' data-fp="'+String(name).replace(/["&<>]/g,'')+'"':'';
+  if(size==='sq')return `<span class="pic" aria-hidden="true"${fp} style="background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
+  if(size)return `<span class="pic" aria-hidden="true"${fp} style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.24)}px;background:${FOOD_BG[k]}"><svg viewBox="24 0 112 100" preserveAspectRatio="xMidYMid slice">${b}</svg></span>`;
+  return `<span class="pic" aria-hidden="true"${fp} style="background:${FOOD_BG[k]}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${b}</svg></span>`;
 }
 const appIcon=(name,size)=>foodPic(name,size||48);
 const appIconOld=(name,size)=>{const p=PAL[[...String(name)].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];return `<span class="app" style="--a1:${p[0]};--a2:${p[1]}${size?`;width:${size}px;height:${size}px;font-size:${Math.round(size*.45)}px;border-radius:${Math.round(size*.25)}px`:''}">${esc([...String(name)][0]||'?')}</span>`};
@@ -1242,7 +1385,7 @@ ${inv}
 
 기본 양념(소금, 설탕, 후추, 식용유, 간장, 참기름, 다진마늘, 고춧가루)은 있다고 가정.
 한식, 중식, 양식, 일식, 분식(떡볶이·김밥·라면·튀김 같은 한국 분식), 아시안(태국·베트남·인도 등) 여섯 분류마다 요리를 3가지씩, 추천 순위대로 고르세요.
-기준: 날씨와 시간대에 어울림, 냉장고 재료를 많이 씀, 임박 재료를 쓰면 가산점. 한국 가정에서 만들 수 있는 메뉴로. 요리명은 한국에서 흔히 부르는 한글 이름으로.
+기준: 날씨와 시간대에 어울림, 냉장고 재료를 많이 씀, 임박 재료를 쓰면 가산점. 한국 가정에서 만들 수 있는 메뉴로. 요리명은 한국에서 흔히 부르는 한글 이름으로. 유튜브에서 "요리명 레시피"로 검색하면 바로 그 요리의 레시피 영상이 여러 개 나오는 대중적인 요리만 고르세요. 창작 요리·퓨전 조합·수식어를 붙인 이름(예: "매콤 치즈 두부볶음")은 쓰지 말고, 유튜브 영상 제목에 그대로 쓰이는 표준 요리명만 쓰세요.
 best에는 오늘 가장 추천하는 분류를 쓰세요.
 comment는 "오늘은 ~하니까 ~ 어때요?" 형태의 자연스럽고 따뜻한 한두 문장(45자 이내). 반드시 best 분류 1위 요리 이름을 포함.
 comments에는 여섯 분류마다 같은 형태의 코멘트를 쓰고, 각 분류 1위 요리 이름을 그대로 포함하세요.
@@ -1304,10 +1447,10 @@ async function findVideos(name){
   if(!sample||!searchOK)return;
   const ctl=vidCtl=new AbortController();
   try{
-    const r=await sample.json(`웹 검색으로 유튜브(youtube.com)에서 "${name} 레시피" 영상을 찾으세요. 따라 하기 쉽고 인기 있는 한국어 영상 3개를 고르세요. 검색 결과에서 실제로 확인한 영상 주소만 쓰고, 추측한 주소는 절대 쓰지 마세요.
+    const r=await sample.json(`웹 검색으로 유튜브(youtube.com)에서 "${name} 레시피" 영상을 찾으세요. 영상 제목에 "${name}"이(가) 그대로 들어간, 바로 그 요리를 만드는 한국어 레시피 영상만 고르세요(다른 요리·응용 요리·먹방 제외). 따라 하기 쉽고 인기 있는 영상 3개. 검색 결과에서 실제로 확인한 영상 주소만 쓰고, 추측한 주소는 절대 쓰지 마세요.
 JSON 배열로만 답하세요: [{"title":"영상 제목","channel":"채널명","url":"https://www.youtube.com/watch?v=..."}]`,{webSearch:true,signal:ctl.signal,cache:{gcTime:864e5},modelTier:'quick'});
     if(ctl.signal.aborted||!box())return;
-    const v=(Array.isArray(r)?r:[]).map(x=>({t:String(x&&x.title||'레시피 영상'),c:String(x&&x.channel||''),u:safeUrl(x&&x.url)})).filter(x=>x.u&&isYT(x.u)).slice(0,3);
+    const v=(Array.isArray(r)?r:[]).map(x=>({t:String(x&&x.title||'레시피 영상'),c:String(x&&x.channel||''),u:safeUrl(x&&x.url)})).filter(x=>x.u&&isYT(x.u)).filter(x=>{const nm=name.replace(/\s+/g,''),t=x.t.replace(/\s+/g,'');const lw=name.trim().split(/\s+/).pop();return t.includes(nm)||(lw.length>=2&&lw!==name.trim()&&t.includes(lw))}).slice(0,3);
     box().innerHTML=v.map(x=>`<a class="cell" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="tx">${esc(x.t)}<small>${esc(x.c||'YouTube')}</small></span>${I('i-chev','chev')}</a>`).join('');
   }catch(e){if(e&&e.code==='cancelled')return;if(box())box().innerHTML=''}
 }
@@ -1789,7 +1932,7 @@ ${w}
 기본 양념(소금, 설탕, 후추, 식용유, 간장, 참기름, 다진마늘, 고춧가루)은 집에 있다고 가정합니다.
 가진 재료를 최대한 활용하고, 유통기한이 임박한 재료를 우선 쓰는 요리 4가지를 추천하세요.
 ${cuisAsk()}
-요리명은 한국에서 흔히 부르는 한글 이름으로 쓰세요.
+요리명은 한국에서 흔히 부르는 한글 이름으로 쓰세요. 유튜브에서 "요리명 레시피"로 검색하면 바로 그 요리의 레시피 영상이 여러 개 나오는 대중적인 요리만 고르세요. 창작 요리·퓨전 조합·수식어를 붙인 이름(예: "매콤 치즈 두부볶음")은 쓰지 말고, 유튜브 영상 제목에 그대로 쓰이는 표준 요리명만 쓰세요.
 JSON 배열로만 답하세요. 각 항목: {"name":요리명,"cuisine":"한식|중식|양식|일식|분식|아시안","reason":"추천 이유 한 줄","minutes":조리시간(정수),"level":"쉬움|보통|어려움","uses":[{"name":목록에 있는 재료명 그대로,"amount":사용량 숫자,"unit":목록의 단위}],"missing":[없어서 사야 하는 재료명],"steps":[조리 단계 4~6개, 각 한 문장]}`;
   askCtl=new AbortController();$('#bAsk').disabled=true;$('#bStop').hidden=false;
   $('#aiRecs').innerHTML='<p class="gh">AI 추천</p><div class="grp"><div class="empty"><span class="spin"></span>요리를 고르고 있어요. 20~60초 걸려요.</div></div>';
@@ -1996,6 +2139,60 @@ setTimeout(()=>{if(!localStorage.getItem('frg-gkey')&&!localStorage.getItem('frg
   db.doc('meta/settings').get().then(s=>{if(s.exists){const old=S.settings.city;Object.assign(S.settings,s.data());cache();render();if(S.settings.city!==old&&sample){home=null;loadHome(true)}}}).catch(()=>{});
 })();
 }
+</script>
+<script>
+/* 음식 사진: 위키백과에서 대표 사진을 찾아 일러스트 위에 덮어요. 없으면 일러스트 그대로. */
+(()=>{
+  const KEY='fridge-photos-v2',TTL_OK=60*864e5,TTL_NO=7*864e5;
+  let C={};try{C=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
+  const norm=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+  const big=u=>u?u.replace(/\/(\d+)px-/,'/500px-'):u;
+  const pend=new Map();
+  async function wikiSummary(t){
+    const r=await fetch('https://ko.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t),{headers:{accept:'application/json'}});
+    if(!r.ok)return null;const j=await r.json();
+    if(j.type==='disambiguation')return null;
+    const s=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
+    return s?big(s):null;
+  }
+  async function wikiSearch(n){
+    const u='https://ko.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrnamespace=0&prop=pageimages&piprop=thumbnail&pithumbsize=500&gsrsearch='+encodeURIComponent(n);
+    const r=await fetch(u);if(!r.ok)return null;const j=await r.json();
+    const ps=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
+    const nn=norm(n);
+    for(const p of ps){const t=norm(p.title);if(p.thumbnail&&t.length>=2&&(nn.includes(t)||t.includes(nn)))return p.thumbnail.source}
+    return null;
+  }
+  async function find(n){
+    const tries=[n,n.replace(/\s+/g,'')];
+    for(const t of [...new Set(tries)]){try{const u=await wikiSummary(t);if(u)return u}catch(e){}}
+    try{const u=await wikiSearch(n);if(u)return u}catch(e){}
+    // '계란 볶음밥' → '볶음밥'처럼 뒤쪽 단어로 한 번 더
+    const w=n.trim().split(/\s+/);if(w.length>1){try{const u=await wikiSummary(w[w.length-1]);if(u)return u}catch(e){}}
+    return null;
+  }
+  function get(n){
+    const c=C[n];if(c&&Date.now()-c.t<(c.u?TTL_OK:TTL_NO))return Promise.resolve(c.u);
+    if(pend.has(n))return pend.get(n);
+    const p=find(n).then(u=>{C[n]={u,t:Date.now()};save();pend.delete(n);return u}).catch(()=>{pend.delete(n);return null});
+    pend.set(n,p);return p;
+  }
+  function apply(el){
+    if(el.dataset.fpd)return;el.dataset.fpd='1';
+    const n=el.dataset.fp;if(!n)return;
+    get(n).then(u=>{
+      if(!u||!el.isConnected||el.querySelector('img.fph'))return;
+      const im=new Image();im.className='fph';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+      im.onload=()=>{el.appendChild(im);requestAnimationFrame(()=>im.classList.add('on'))};
+      im.src=u;
+    });
+  }
+  const scan=root=>{(root.querySelectorAll?root:document).querySelectorAll('.pic[data-fp]:not([data-fpd])').forEach(apply)};
+  new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes)if(nd.nodeType===1){if(nd.matches&&nd.matches('.pic[data-fp]'))apply(nd);scan(nd)}}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',()=>scan(document));
+  scan(document);
+})();
 </script>
 </body>
 </html>
