@@ -1392,7 +1392,7 @@ function openDish(d){
     :`<div class="cell miss"><span class="ck no">!</span><span class="tx">${esc(r.name)}${r.amt?` <i>${esc(r.amt)}</i>`:''}<small>냉장고에 없어요</small></span><a class="cp" href="${esc(coupang(r.name))}" target="_blank" rel="noopener" aria-label="${esc(r.name)} 쿠팡에서 사기">${I('i-search')}쿠팡</a><button class="addb" data-act="shopAdd" data-n="${esc(r.name)}" data-from="${esc(d.name)} 재료" ${inCart(r.name)?'disabled':''} aria-label="${esc(r.name)} 장바구니에 담기">${I('i-plus')}</button></div>`).join('')}</div>
   ${lack.length?`<button class="btn pri full" id="dShop2" style="margin-top:12px">없는 재료 ${lack.length}개 모두 장바구니에 담기</button>`:''}
   <p class="gf">소금, 간장, 참기름 같은 기본 양념은 있다고 가정했어요.</p>`:'';
-  openSheet(`<div style="margin:4px 44px 12px 0"><div style="border-radius:16px;overflow:hidden">${foodPic(d.name)}</div></div><div style="display:flex;gap:14px;align-items:center;margin:0 0 6px"><div><h3 style="margin:0">${esc(d.name)}</h3><div class="lead" style="margin:2px 0 0">${[d.minutes?d.minutes+'분':'',d.level].filter(Boolean).map(esc).join(' · ')}</div></div></div>
+  openSheet(`${d.search?'':`<div style="margin:4px 44px 12px 0"><div style="border-radius:16px;overflow:hidden">${foodPic(d.name)}</div></div>`}<div style="display:flex;gap:14px;align-items:center;margin:${d.search?'4px 44px 6px 0':'0 0 6px'}"><div><h3 style="margin:0">${esc(d.name)}</h3><div class="lead" style="margin:2px 0 0">${[d.minutes?d.minutes+'분':'',d.level].filter(Boolean).map(esc).join(' · ')}</div></div></div>
   ${d.reason?`<p class="lead">${esc(d.reason)}</p>`:''}
   ${ingHtml}
   <p class="gh">레시피 영상</p>
@@ -1829,15 +1829,15 @@ async function serveRecipeReqs(){
     for(const v of L){const k=rKey(v.q);try{if(!(await getRecipe(v.q))){const r=await fetchRecipe(v.q);if(r&&!r.error&&Array.isArray(r.ingredients)){saveRecipe(v.q,r);const nm=String(r.name||'');if(nm&&rKey(nm)!==k)saveRecipe(nm,r)}}await db.doc('recipeReq/'+encodeURIComponent(k)).delete()}catch(e){if(e&&e.code==='rate_limited')break}}
   }catch(e){}finally{reqBusy=false}
 }
-const showRecipe=(q,r)=>openDish(toDish(String(r.name||q).slice(0,30),r.ingredients,r.steps,r.minutes,r.level,r.cuisine,'검색한 요리'));
+const showRecipe=(q,r)=>openDish(Object.assign(toDish(String(r.name||q).slice(0,30),r.ingredients,r.steps,r.minutes,r.level,r.cuisine,'검색한 요리'),{search:true}));
 async function dishSearch(q){
   const b=BASE.find(r=>r[0]===q);
   const cached=await getRecipe(q);
   if(cached){showRecipe(q,cached);return}
   if(!sample){const bb=b||BASE.find(r=>r[0].includes(q)||q.includes(r[0]));const asked=await addRecipeReq(q);
     const note=asked?'이 기기에서는 AI를 쓸 수 없어 기본 정보로 보여드려요. 레시피를 요청해 뒀어요. AI를 쓸 수 있는 기기에서 앱을 열면 자세한 레시피가 채워져요. 그때 다시 검색해 보세요.':'이 기기에서는 AI를 쓸 수 없어 기본 정보로 보여드려요.';
-    openDish(bb?toDish(bb[0],bb[1],[],bb[2],'',bb[3]||'한식',note):toDish(q,[],[],'','','',note));return}
-  if(b)openDish(toDish(b[0],b[1],[],b[2],'',b[3]||'한식','만드는 법을 불러오는 중이에요…'));
+    openDish(Object.assign(bb?toDish(bb[0],bb[1],[],bb[2],'',bb[3]||'한식',note):toDish(q,[],[],'','','',note),{search:true}));return}
+  if(b)openDish(Object.assign(toDish(b[0],b[1],[],b[2],'',b[3]||'한식','만드는 법을 불러오는 중이에요…'),{search:true}));
   else openSheet(`<h3>${esc(q)}</h3><p class="lead"><span class="spin"></span>필요한 재료와 만드는 법을 찾고 있어요. 보통 5~10초 걸려요.</p>`);
   if(dsCtl)dsCtl.abort();const ctl=dsCtl=new AbortController();const x=$('#panel .x');if(x)x.addEventListener('click',()=>ctl.abort());
   try{
